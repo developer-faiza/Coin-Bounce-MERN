@@ -68,19 +68,19 @@ const authController = {
 
     await JWTService.storeRefreshToken(refreshToken, user._id);
 
-    res.cookie('accessToken', accessToken, {
-      maxAge: 1000 * 60 * 60 * 24,
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: false
-    });
+res.cookie('accessToken', accessToken, {
+  maxAge: 1000 * 60 * 60 * 24,
+  httpOnly: true,
+  sameSite: 'none',
+  secure: true
+});
 
-    res.cookie('refreshToken', refreshToken, {
-      maxAge: 1000 * 60 * 60 * 24,
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: false
-    });
+res.cookie('refreshToken', refreshToken, {
+  maxAge: 1000 * 60 * 60 * 24,
+  httpOnly: true,
+  sameSite: 'none',
+  secure: true
+});
 
     const UserDto = new UserDTO(user);
     return res.status(201).json({ user: UserDto, auth: true });
@@ -140,19 +140,19 @@ const authController = {
       return next(error);
     }
 
-    res.cookie('accessToken', accessToken, {
-      maxAge: 1000 * 60 * 60 * 24,
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: false
-    });
+   res.cookie('accessToken', accessToken, {
+  maxAge: 1000 * 60 * 60 * 24,
+  httpOnly: true,
+  sameSite: 'none',
+  secure: true
+});
 
-    res.cookie('refreshToken', refreshToken, {
-      maxAge: 1000 * 60 * 60 * 24,
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: false
-    });
+res.cookie('refreshToken', refreshToken, {
+  maxAge: 1000 * 60 * 60 * 24,
+  httpOnly: true,
+  sameSite: 'none',
+  secure: true
+});
 
     const UserDto = new UserDTO(user);
     return res.status(200).json({ user: UserDto, auth: true });
@@ -206,19 +206,19 @@ const authController = {
 
       await RefreshToken.updateOne({ _id: id }, { token: refreshToken });
 
-      res.cookie('accessToken', accessToken, {
-        maxAge: 1000 * 60 * 60 * 24,
-        httpOnly: true,
-        sameSite: 'lax',
-        secure: false
-      });
+     res.cookie('accessToken', accessToken, {
+  maxAge: 1000 * 60 * 60 * 24,
+  httpOnly: true,
+  sameSite: 'none',
+  secure: true
+});
 
-      res.cookie('refreshToken', refreshToken, {
-        maxAge: 1000 * 60 * 60 * 24,
-        httpOnly: true,
-        sameSite: 'lax',
-        secure: false
-      });
+res.cookie('refreshToken', refreshToken, {
+  maxAge: 1000 * 60 * 60 * 24,
+  httpOnly: true,
+  sameSite: 'none',
+  secure: true
+});
     } catch (error) {
       return next(error);
     }
