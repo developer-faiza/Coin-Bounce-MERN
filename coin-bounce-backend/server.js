@@ -9,12 +9,18 @@ const app = express();
 
 app.use(cookieParser());
 
-const corsOptions = {
-  origin: 'https://coin-bounce-frontend-dqpom6nma-developerfaiza.vercel.app/',
-  credentials: true
-};
+const allowedOrigins = [
+  'https://coin-bounce-frontend.vercel.app',
+  'https://coin-bounce-frontend-dqpom6nma-developerfaiza.vercel.app'
+];
 
-app.use(cors(corsOptions));
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+    optionsSuccessStatus: 200
+  })
+);
 
 app.use(express.json({ limit: '50mb' }));
 
